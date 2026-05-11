@@ -8,8 +8,6 @@ function AddProduct() {
   const [image, setImage] = useState(null);
   const [autoEnhance, setAutoEnhance] = useState(true);
   const [name, setName] = useState("");
-  const [keywords, setKeywords] = useState("");
-  const [category, setCategory] = useState("");
   const [desc, setDesc] = useState("");
 
   const convertToBase64 = (file) => {
@@ -42,8 +40,8 @@ function AddProduct() {
   };
 
   const handleGenerateContent = () => {
-    if (!name || !category) {
-      alert("يرجى إدخال اسم المنتج واختيار الفئة");
+    if (!name) {
+      alert("يرجى إدخال اسم المنتج");
       return;
     }
 
@@ -51,8 +49,6 @@ function AddProduct() {
       id: Date.now(),
       _id: String(Date.now()),
       name,
-      keywords,
-      category,
       desc,
       image,
       autoEnhance,
@@ -89,32 +85,6 @@ function AddProduct() {
                   onChange={(e) => setName(e.target.value)}
               />
 
-              <label className="d-block text-end">الكلمات المفتاحية (افصلها بفاصلة)</label>
-              <input
-                  type="text"
-                  className="form-control rounded-3 mb-3 text-white p-2"
-                  placeholder="الكلمات"
-                  value={keywords}
-                  onChange={(e) => setKeywords(e.target.value)}
-              />
-
-              <label className="d-block text-end">الفئة</label>
-              <select
-                  className="form-select rounded-3 mb-3 p-2"
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-              >
-                <option value="">اختر الفئة</option>
-                <option>أزياء</option>
-                <option>إلكترونيات</option>
-                <option>أدوات منزلية</option>
-                <option>جمال وعناية شخصية</option>
-                <option>رياضة ولياقة</option>
-                <option>ألعاب وهوايات</option>
-                <option>مكتبة وقرطاسية</option>
-                <option>مواد غذائية</option>
-              </select>
-
               <label className="d-block text-end">وصف مبدئي (اختياري)</label>
               <textarea
                   className="form-control rounded-3 mb-4 text-white p-2"
@@ -145,7 +115,7 @@ function AddProduct() {
                     <img src={image} alt="صورة المنتج" className="img-fluid rounded" />
                 ) : (
                     <>
-                      <i className="bi-camera" style={{ fontSize: "50px", opacity: 0.7 }}></i>
+                      <i className="bi-image" style={{ fontSize: "50px", opacity: 0.7 }}></i>
                       <div className="mt-2 text-light text-center">
                         <span>اسحب وأفلت صورة المنتج هنا</span>
                         <br />

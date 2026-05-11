@@ -1,1 +1,86 @@
-.authForm{padding:28px 30px 34px;display:grid;gap:16px}.authForm h2{font-size:30px;line-height:1.3;color:var(--text);letter-spacing:-.03em}.doubleFields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:8px;text-align:right}.field label{font-size:var(--text-sm);font-weight:700;color:var(--text)}.field input{padding:13px 14px}.forgotRow{text-align:left;margin-top:-4px}.forgotRow a{font-size:var(--text-sm);color:var(--primary);font-weight:600}.mainBtn{border:0;border-radius:var(--radius-sm);padding:14px 18px;background:var(--primary);color:#fff;font-weight:700;transition:.2s;margin-top:4px}.mainBtn:hover{background:var(--primary-dim);transform:translateY(-1px);box-shadow:var(--shadow-md)}.switchText{text-align:center;color:var(--text-muted);font-size:var(--text-sm)}.switchText button{border:0;background:transparent;color:var(--accent);font-weight:700;margin-inline-start:6px}@media(max-width:640px){.doubleFields{grid-template-columns:1fr}.authForm{padding:22px}}
+.authForm {
+    padding: 28px 30px 34px;
+    display: grid;
+    gap: 16px
+}
+
+.authForm h2 {
+    font-size: 30px;
+    line-height: 1.3;
+    color: var(--text);
+    letter-spacing: -.03em
+}
+
+.doubleFields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px
+}
+
+.field {
+    display: grid;
+    gap: 8px;
+    text-align: right
+}
+
+.field label {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--text)
+}
+
+.field input {
+    padding: 13px 14px
+}
+
+.forgotRow {
+    text-align: left;
+    margin-top: -4px
+}
+
+.forgotRow a {
+    font-size: var(--text-sm);
+    color: var(--primary);
+    font-weight: 600
+}
+
+.mainBtn {
+    border: 0;
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    transition: .2s;
+    margin-top: 4px
+}
+
+.mainBtn:hover {
+    background: var(--primary-dim);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md)
+}
+
+.switchText {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: var(--text-sm)
+}
+
+.switchText button {
+    border: 0;
+    background: transparent;
+    color: var(--accent);
+    font-weight: 700;
+    margin-inline-start: 6px
+}
+
+@media(max-width:640px) {
+    .doubleFields {
+        grid-template-columns: 1fr
+    }
+
+    .authForm {
+        padding: 22px
+    }
+}
