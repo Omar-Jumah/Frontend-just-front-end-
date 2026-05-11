@@ -9,8 +9,6 @@ function EditProduct() {
   const [image, setImage] = useState(null);
   const [autoEnhance, setAutoEnhance] = useState(true);
   const [name, setName] = useState("");
-  const [keywords, setKeywords] = useState("");
-  const [category, setCategory] = useState("");
   const [desc, setDesc] = useState("");
   const convertToBase64 = (file) => {
     return new Promise((resolve) => {
@@ -28,8 +26,6 @@ function EditProduct() {
     setProduct(found);
     setImage(found.image);
     setName(found.name);
-    setKeywords(found.keywords);
-    setCategory(found.category);
     setDesc(found.desc);
   }, [id]);
 
@@ -58,16 +54,14 @@ function EditProduct() {
   };
 
   const handleSave = () => {
-    if (!name || !category) {
-      alert("يرجى إدخال اسم المنتج واختيار الفئة");
+    if (!name) {
+      alert("يرجى إدخال اسم المنتج");
       return;
     }
 
     const updatedProduct = {
       ...product,
       name,
-      keywords,
-      category,
       desc,
       image,
       autoEnhance,
@@ -99,8 +93,6 @@ function EditProduct() {
               onClick={() => setImage(null)} > استبدال الصورة </button>  </> )}
 
             <h5 className="fs-6 text-white">{name}</h5>
-            <p className="text-white">الفئة: {category}</p>
-            <small className="d-block mb-2 text-white"> الكلمات المفتاحية: {keywords}  </small>
             <p className="text-white">الوصف: {desc}</p>
             {!image && ( <><h6 className="fw-bold mb-3 text-end">رفع صورة جديدة</h6>
                 <div
@@ -145,31 +137,6 @@ function EditProduct() {
               onChange={(e) => setName(e.target.value)}
               className="form-control rounded-3 mb-3 text-white p-2"
             />
-
-            <label className="d-block text-end">الكلمات المفتاحية</label>
-            <input
-              type="text"
-              value={keywords}
-              onChange={(e) => setKeywords(e.target.value)}
-              className="form-control rounded-3 mb-3 text-white p-2"
-            />
-
-            <label className="d-block text-end">الفئة</label>
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              className="form-select rounded-3 mb-3 text-white p-2"
-            >
-              <option value="">اختر الفئة</option>
-              <option>أزياء</option>
-              <option>إلكترونيات</option>
-              <option>أدوات منزلية</option>
-              <option>جمال وعناية شخصية</option>
-              <option>رياضة ولياقة</option>
-              <option>ألعاب وهوايات</option>
-              <option>مكتبة وقرطاسية</option>
-              <option>مواد غذائية</option>
-            </select>
 
             <label className="d-block text-end">الوصف</label>
             <textarea
